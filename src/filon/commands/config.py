@@ -1,0 +1,61 @@
+# src/filon/commands/config.py
+# by LECHAT Jérôme; creation date: 12/2026, latest edit: 12/2026
+
+# INTERNAL(S)
+import argparse
+import logging
+
+# MODULE(S)
+from filon.core.config import load_config, save_config
+
+logger = logging.getLogger(__name__)
+
+
+# === Public Method(s) ===
+def run_config(arg: str) -> None:
+    parser: argparse.ArgumentParser = _config_parser()
+
+    try:
+        tokens: list[str] = arg.split()
+        args: argparse.Namespace = parser.parse_args(tokens)
+    except SystemExit:
+        return
+
+    CONFIG: dict[str, str | int | float | bool] = load_config()
+    SUBCOMMAND: str = args.subcommand
+
+    if SUBCOMMAND == "set":
+        CONFIG[args.key] = args.value
+        save_config(new=CONFIG)
+
+    elif SUBCOMMAND == "get":
+        print(CONFIG.get(args.key, ""))
+
+    return
+
+# === Private Method(s) ===
+def _config_parser() -> argparse.ArgumentParser:
+    """ Local ArgumentParser. """
+    parser = argparse.ArgumentParser(prog="config", add_help=False)
+    subparser = parser.add_subparsers(dest="subcommand", required=True)
+
+    subparser_set = subparser.add_parser("set", add_help=False)
+    subparser_set.add_argument(
+        "key",
+        type=str,
+        help=""
+    )
+    subparser_set.add_argument(
+        "value",
+        type=str or int,
+        help=""
+    )
+
+    subparser_get = subparser.add_parser("get", add_help=False)
+    subparser_get.add_argument(
+        "key",
+        type=str,
+        help="",
+    )
+
+    return parser
