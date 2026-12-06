@@ -3,8 +3,10 @@
 
 # INTERNAL(S)
 import cmd
+import logging
 
 # MODULE(S)
+from filon.commands.config import run_config
 from filon.commands.scan import run_scan
 from filon.commands.setup import run_setup
 
@@ -33,6 +35,10 @@ class FilonShell(cmd.Cmd):
     prompt = "Filon > "
 
     # === main command(s)/function(s) ===
+    def do_config(self, arg: str) -> None:
+        """ Manage the Filon config file (path of installation, ...TBD): config <set/get/...> <browser_path/...> """
+        run_config(arg=arg)
+
     def do_scan(self, arg: str) -> None:
         """ Scan the given URL for sitemaps and save the content into a DB or JSON (default): scan <url> (<db/json>) """
         run_scan(arg=arg)
@@ -60,6 +66,10 @@ class FilonShell(cmd.Cmd):
         print(f"Unknown command: '{line}'. {HELPER}")
 
 def main() -> None:
+    logging.basicConfig(
+        level=logging.INFO,
+        format="[%(levelname)s] %(message)s",
+    )
     try:
         FilonShell().cmdloop()
     except KeyboardInterrupt:
