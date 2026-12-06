@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Filon"
+version = "0.0.1"
+authors = [
+  { name="LECHAT Jérôme", email="contact@jelechat.dev" },
+]
+description = "A small example package"
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+license = "Apache-2.0"
+license-files = ["LICENSE*"]
+
+[project.scripts]
+filon = "filon.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jelechat/Filon"
+Issues = "https://github.com/jelechat/Filon/issues"
