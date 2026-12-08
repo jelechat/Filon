@@ -3,25 +3,34 @@
 
 # INTERNAL(S)
 import argparse
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def run_setup(arg: str) -> None:
-    parser = _setup_parser()
+    parser: argparse.ArgumentParser = _setup_parser()
 
     try:
-        tokens = arg.split()
-        args = parser.parse_args(tokens)
+        tokens: list[str] = arg.split()
+        args: argparse.Namespace = parser.parse_args(tokens)
     except SystemExit:
         return
 
-    if arg is None:
-        print(f"{HELPER}")
-        return
-
     URL: str = args.url
+    MODE: str = args.output_format
+
     return
 
 def _setup_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="setup", add_help=False)
     parser.add_argument("url", type=str, help="URL config to setup")
+    parser.add_argument(
+        "output_format",
+        type=str,
+        nargs="?",
+        choices=["json", "db"],
+        default="json",
+        help="Save format (default: JSON)",
+    )
     return parser
