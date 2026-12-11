@@ -3,12 +3,9 @@
 
 # INTERNAL(S)
 import argparse
-import logging
 
 # MODULE(S)
 from filon.core.config import load_config, save_config
-
-logger = logging.getLogger(__name__)
 
 
 # === Public Method(s) ===
@@ -29,8 +26,11 @@ def run_config(arg: str) -> None:
         save_config(new=CONFIG)
 
     elif SUBCOMMAND == "get":
-        print(CONFIG.get(args.key, ""))
-
+        if args.key:
+            print(CONFIG.get(args.key, "Unknown parameter"))
+        else:
+            for key, value in CONFIG.items():
+                print(f"{key}: {value}")
     return
 
 # === Private Method(s) ===
@@ -55,6 +55,7 @@ def _config_parser() -> argparse.ArgumentParser:
     subparser_get.add_argument(
         "key",
         type=str,
+        nargs="?",
         help="",
     )
 
