@@ -9,6 +9,7 @@ import logging
 from filon.commands.config import run_config
 from filon.commands.scan import run_scan
 from filon.commands.setup import run_setup
+from filon.commands.sites import run_sites
 
 # GLOBAL VARIABLE(S)
 BANNER = r"""
@@ -34,6 +35,16 @@ class FilonShell(cmd.Cmd):
     )
     prompt = "Filon > "
 
+    # === exit command(s) ===
+    def do_exit(self, arg: str) -> bool:
+        """ Leaving the Filon shell. """
+        print("Closing Filon...")
+        return True  # returning True closes cmdloop()
+
+    def do_quit(self, arg: str) -> bool:
+        """ Alias to leave the Filon shell. """
+        return self.do_exit(arg)
+
     # === main command(s)/function(s) ===
     def do_config(self, arg: str) -> None:
         """ Manage the Filon config file (path of installation, ...TBD): config <set/get/...> <browser_path/...> """
@@ -47,14 +58,9 @@ class FilonShell(cmd.Cmd):
         """ Create or edit the setup JSON file containing target value(s) the user needs: setup <url> """
         run_setup(arg=arg)
 
-    def do_exit(self, arg: str) -> bool:
-        """ Leaving the Filon shell. """
-        print("Closing Filon...")
-        return True  # returning True closes cmdloop()
-
-    def do_quit(self, arg: str) -> bool:
-        """ Alias to leave the Filon shell. """
-        return self.do_exit(arg)
+    def do_sites(self, arg: str) -> None:
+        """ TODO """
+        run_sites(arg=arg)
 
     # === default command(s)/function(s) ===
     def emptyline(self) -> None:
