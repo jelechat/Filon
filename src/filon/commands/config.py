@@ -5,7 +5,7 @@
 import argparse
 
 # MODULE(S)
-from filon.core.settings import (
+from filon.core.config.settings import (
     DEFAULT_CONFIG,
     DEFAULT_CONFIG_PATH,
     load_config,
