@@ -40,6 +40,11 @@ DEFAULT_SITE_TEMPLATE = {
     "rate_limit": {"delay_ms": 1000}
 }
 
+DEFAULT_HEADERS: dict[str, str] = {
+    "accept_language": "fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7",
+    "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+}
+
 DEFAULT_JSONLD_SCHEMA: dict[str, list[str]] = {
     "name": ["name"],
     "brand": ["brand.name", "brand"],
