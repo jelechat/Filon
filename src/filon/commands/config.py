@@ -5,7 +5,12 @@
 import argparse
 
 # MODULE(S)
-from filon.core.config import load_config, save_config
+from filon.core.settings import (
+    DEFAULT_CONFIG,
+    DEFAULT_CONFIG_PATH,
+    load_config,
+    save_config,
+)
 
 
 # === Public Method(s) ===
@@ -18,12 +23,12 @@ def run_config(arg: str) -> None:
     except SystemExit:
         return
 
-    CONFIG: dict[str, str | int | float | bool] = load_config()
+    CONFIG: dict[str, str | int | float | bool] = load_config(data=DEFAULT_CONFIG, path=DEFAULT_CONFIG_PATH)
     SUBCOMMAND: str = args.subcommand
 
     if SUBCOMMAND == "set":
         CONFIG[args.key] = args.value
-        save_config(new=CONFIG)
+        save_config(new=CONFIG, path=DEFAULT_CONFIG_PATH)
 
     elif SUBCOMMAND == "get":
         if args.key:
