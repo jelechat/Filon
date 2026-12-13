@@ -5,7 +5,7 @@
 import argparse
 
 # MODULE(S)
-from filon.core.settings import (
+from filon.core.config.settings import (
     DEFAULT_WEBSITES,
     DEFAULT_WEBSITES_PATH,
     load_config,
