@@ -5,7 +5,12 @@
 import argparse
 
 # MODULE(S)
-from filon.core.config import load_config, save_config
+from filon.core.settings import (
+    DEFAULT_WEBSITES,
+    DEFAULT_WEBSITES_PATH,
+    load_config,
+    save_config,
+)
 
 
 # === Public Method(s) ===
@@ -18,7 +23,7 @@ def run_sites(arg: str) -> None:
     except SystemExit:
         return
 
-    CONFIG: dict[str, str | int | float | bool] = load_config()
+    CONFIG: dict[str, str | int | float | bool] = load_config(data=DEFAULT_WEBSITES, path=DEFAULT_WEBSITES_PATH)
     SUBCOMMAND: str = args.subcommand
 
     if SUBCOMMAND == "add":
