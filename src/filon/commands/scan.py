@@ -6,11 +6,6 @@ import argparse
 import logging
 from urllib.parse import SplitResult, urlsplit, urlunsplit
 
-# MODULE(S)
-from filon.core.sitemap import *
-
-logger = logging.getLogger(__name__)
-
 
 # === Public Method(s) ===
 def run_scan(arg: str) -> None:
@@ -45,8 +40,8 @@ def _scan_parser() -> argparse.ArgumentParser:
         type=str,
         nargs="?",
         choices=["json", "db"],
-        default="json",
-        help="Save format (default: JSON)",
+        default=None,
+        help="Save format (default: None)",
     )
     return parser
 
