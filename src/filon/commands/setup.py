@@ -3,9 +3,6 @@
 
 # INTERNAL(S)
 import argparse
-import logging
-
-logger = logging.getLogger(__name__)
 
 
 def run_setup(arg: str) -> None:
